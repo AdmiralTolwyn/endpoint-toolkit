@@ -49,6 +49,7 @@ Each guide includes prerequisites, examples, a complete argument table and evide
 | [windows/diagnostics](windows/diagnostics/) | Location, Defender coexistence, Delivery Optimization, power and audio diagnostics |
 | [NTLM usage](windows/diagnostics/NtlmUsageDetection/README.md) | Read-only NTLM evidence detector for Ivanti |
 | [AutoStopTrace](windows/diagnostics/AutoStopTrace/README.md) | Event-triggered circular Microsoft Auth trace that stops itself on a target NTSTATUS (default `0xC00000BB`) to capture intermittent sign-in and Windows Hello failures |
+| [Remote Help Diagnostics](windows/diagnostics/RemoteHelpDiagnostics/README.md) | Read-only Intune Remote Help connectivity probe (proxy, TLS inspection, STUN) with event-log session timeline and HTML report |
 | [windows/dot3svc](windows/dot3svc/) | Wired AutoConfig migration reset |
 | [EntraCutover](windows/migration/EntraCutover/README.md) | Experimental Hybrid-to-Entra migration; not supported by Microsoft |
 | [windows/print](windows/print/) | Windows Protected Print readiness |
