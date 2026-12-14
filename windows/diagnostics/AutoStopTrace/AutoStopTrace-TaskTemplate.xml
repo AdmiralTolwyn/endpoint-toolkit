@@ -1,0 +1,52 @@
+﻿<?xml version="1.0"?>
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>Automatically stops the circular Microsoft Auth trace when Security Event 4625 logs Status or SubStatus 0xc00000bb (LogonType 7 or 2) or HelloForBusiness/Operational Event 7001 logs AuthenticationErrorStatus or AuthenticationErrorSubStatus 0xc00000bb.</Description>
+    <URI>\AuthTrace-AutoStop-0xC00000BB</URI>
+  </RegistrationInfo>
+  <Triggers>
+    <EventTrigger>
+      <Enabled>true</Enabled>
+      <Subscription>&lt;QueryList&gt;&lt;Query Id="0" Path="Security"&gt;&lt;Select Path="Security"&gt;*[System[EventID=4625]] and *[EventData[(Data[@Name='Status']='0xc00000bb' or Data[@Name='SubStatus']='0xc00000bb') and (Data[@Name='LogonType']='7' or Data[@Name='LogonType']='2')]]&lt;/Select&gt;&lt;/Query&gt;&lt;Query Id="1" Path="Microsoft-Windows-HelloForBusiness/Operational"&gt;&lt;Select Path="Microsoft-Windows-HelloForBusiness/Operational"&gt;*[System[EventID=7001]] and *[EventData[Data[@Name='AuthenticationErrorStatus']='0xc00000bb' or Data[@Name='AuthenticationErrorSubStatus']='0xc00000bb']]&lt;/Select&gt;&lt;/Query&gt;&lt;/QueryList&gt;</Subscription>
+      <ValueQueries>
+        <Value name="EventRecordID">Event/System/EventRecordID</Value>
+        <Value name="EventTimeUTC">Event/System/TimeCreated/@SystemTime</Value>
+        <Value name="LogonType">Event/EventData/Data[@Name='LogonType']</Value>
+        <Value name="EventChannel">Event/System/Channel</Value>
+        <Value name="EventId">Event/System/EventID</Value>
+      </ValueQueries>
+    </EventTrigger>
+  </Triggers>
+  <Principals>
+    <Principal id="Author">
+      <UserId>S-1-5-18</UserId>
+      <RunLevel>HighestAvailable</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <AllowHardTerminate>true</AllowHardTerminate>
+    <StartWhenAvailable>true</StartWhenAvailable>
+    <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>
+    <IdleSettings>
+      <StopOnIdleEnd>false</StopOnIdleEnd>
+      <RestartOnIdle>false</RestartOnIdle>
+    </IdleSettings>
+    <AllowStartOnDemand>true</AllowStartOnDemand>
+    <Enabled>true</Enabled>
+    <Hidden>false</Hidden>
+    <RunOnlyIfIdle>false</RunOnlyIfIdle>
+    <WakeToRun>false</WakeToRun>
+    <ExecutionTimeLimit>PT1H</ExecutionTimeLimit>
+    <Priority>4</Priority>
+  </Settings>
+  <Actions Context="Author">
+    <Exec>
+      <Command>C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</Command>
+      <Arguments>-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\ms\Stop-OnFailure.ps1" -AuthPath "C:\ms" -TaskName "AuthTrace-AutoStop-0xC00000BB" -StatusCode "0xc00000bb" -EventRecordId "$(EventRecordID)" -EventTimeUtc "$(EventTimeUTC)" -LogonType "$(LogonType)" -EventChannel "$(EventChannel)" -EventId "$(EventId)"</Arguments>
+      <WorkingDirectory>C:\ms</WorkingDirectory>
+    </Exec>
+  </Actions>
+</Task>

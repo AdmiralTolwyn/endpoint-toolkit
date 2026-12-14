@@ -48,6 +48,7 @@ Each guide includes prerequisites, examples, a complete argument table and evide
 | [windows/configuration](windows/configuration/README.md) | Startup delay, power plans and [processor boost](windows/configuration/ProcessorBoost/README.md) |
 | [windows/diagnostics](windows/diagnostics/) | Location, Defender coexistence, Delivery Optimization, power and audio diagnostics |
 | [NTLM usage](windows/diagnostics/NtlmUsageDetection/README.md) | Read-only NTLM evidence detector for Ivanti |
+| [AutoStopTrace](windows/diagnostics/AutoStopTrace/README.md) | Event-triggered circular Microsoft Auth trace that stops itself on a target NTSTATUS (default `0xC00000BB`) to capture intermittent sign-in and Windows Hello failures |
 | [windows/dot3svc](windows/dot3svc/) | Wired AutoConfig migration reset |
 | [EntraCutover](windows/migration/EntraCutover/README.md) | Experimental Hybrid-to-Entra migration; not supported by Microsoft |
 | [windows/print](windows/print/) | Windows Protected Print readiness |
